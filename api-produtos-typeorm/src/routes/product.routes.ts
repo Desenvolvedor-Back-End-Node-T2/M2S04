@@ -14,6 +14,10 @@ productRoutes.get(
     (req, res) => productController.findAll(req, res)
 )
 productRoutes.get(
+    '/products/search',
+    (req, res) => productController.searchByName(req, res)
+)
+productRoutes.get(
     '/products/:id',
     (req, res) => productController.findOne(req, res)
 )
