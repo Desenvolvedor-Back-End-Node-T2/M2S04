@@ -1,7 +1,7 @@
 import { Request, Response } from "express";
 import { AppDataSource } from "../database/data-source";
 import { Product } from '../entities/Product'
-import { Like } from "typeorm";
+import { Like, MoreThan, Between} from "typeorm";
 
 export class ProductController {
     
@@ -94,15 +94,71 @@ export class ProductController {
         DESAFIO 02
             Criar GET /products/stock/available
             Retornar todos os produtos com estoque maior que 0
+    */
+    async findAvaliable(req: Request, res: Response): Promise<Response> {
+        const productRepository = AppDataSource.getRepository(Product)
+
+        const products = await productRepository.find({
+            where: {
+                estoque: MoreThan(0)
+            }
+        })
+
+        return res.status(200).json(products) 
+    }
+   
+        /*
         
         DESAFIO 03
             Criar GET /products/stock/empty
             Retornar todos os produtos com estoque igual a 0
+        */
+    async findOutOfStock(req: Request, res: Response): Promise<Response> {
+        const productRepository = AppDataSource.getRepository(Product)
+
+        const products = await productRepository.find({
+            where: {
+                estoque: 0
+            }
+        })
+        return res.status(200).json(products) 
+    }
+
+    /*
         
         DESAFIO 04
             Criar GET /products/filter?min=10&max=100
             Retornar todos os produtos com preço entre min e max
     */
+
+    async findByPriceRange(req: Request, res: Response): Promise<Response> {
+        const productRepository = AppDataSource.getRepository(Product)
+
+        const min: number = Number(req.query.min)
+        const max: number = Number(req.query.max)
+
+        //Se min e max são números
+        if(Number.isNaN(min) || Number.isNaN(max)){
+            return res.status(400).json({
+                message: "Informe valores númericos para min e max"
+            })
+        }
+
+        //Se min é maior que max
+        if(min > max){
+            return res.status(400).json({
+                message: "O valor mínimo não poder ser maior que o valor máximo"
+            })
+        }
+
+        const products = await productRepository.find({
+            where: {
+                preco: Between(min, max)
+            }
+        })
+
+        return res.json(products)
+    }
 
             
 }

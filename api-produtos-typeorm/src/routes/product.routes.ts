@@ -18,6 +18,18 @@ productRoutes.get(
     (req, res) => productController.searchByName(req, res)
 )
 productRoutes.get(
+    '/products/stock/available',
+    (req, res) => productController.findAvaliable(req, res)
+)
+productRoutes.get(
+    '/products/filter',
+    (req, res) => productController.findByPriceRange(req, res)
+)
+productRoutes.get(
+    '/products/stock/empty',
+    (req, res) => productController.findOutOfStock(req, res)
+)
+productRoutes.get(
     '/products/:id',
     (req, res) => productController.findOne(req, res)
 )
